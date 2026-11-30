@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>[hidden]{display:none!important}body{margin:0}</style>
+</head>
+<body>
+<title>Adviento para Ari</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Hanken+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: guirnalda de luces arriba, corona y título centrados, rejilla de 24 puertas con un adorno cada una, nieve suave de fondo y una hilera de pinos al pie. Cada puerta se abre el día que le toca y muestra su mensaje en un panel central. */
+:root{
+  --bg:#06281F; --bg2:#0D3A2D; --sky1:#04201A; --sky2:#0A3629; --sky3:#0E3F36;
+  --fg:#FFF6E6; --muted:#CDE8DC; --accent:#E0303F; --on-accent:#FFFFFF; --gold:#F2CF74; --card:#124A39; --line:#2E7A5E;
+  --paper:#FFFBF4; --ink:#3B0F18; --pa:#B3122B;
+  --scrim:rgba(2,18,13,.8); --ready-glow:rgba(242,207,116,.5);
+  --pine:#9AD7A0; --pine2:#6FBF85; --tree1:#E0303F; --tree2:#F2CF74; --snow:rgba(255,255,255,.8); --wire:#F2CF74; --glow:rgba(242,207,116,.8);
+  --l1:#FF6B7F; --l2:#F2CF74; --l3:#FFF3E6; --l4:#E0303F;
+  --c1:#FF6B7F; --c2:#F2CF74; --c3:#FFFFFF; --c4:#E0303F; --c5:#FFD98A; --c6:#FFB3BE;
+  --display:'Fraunces',Georgia,'Times New Roman',serif;
+  --body:'Newsreader',Georgia,'Times New Roman',serif;
+  --ui:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{background:radial-gradient(70% 45% at 12% 0%,rgba(214,40,57,.34),transparent 70%),radial-gradient(70% 45% at 88% 0%,rgba(233,185,73,.26),transparent 70%),linear-gradient(180deg,var(--sky1),var(--sky2) 55%,var(--sky3));background-color:var(--bg);color:var(--fg);font-family:var(--body);font-size:19px;line-height:1.65;margin:0;overflow-x:hidden}
+#snow{position:fixed;inset:0;z-index:0;pointer-events:none}
+.lights{position:relative;z-index:1;height:44px;overflow:hidden;line-height:0}
+.lights svg{display:block}
+.bulb{animation:twinkle 2.6s ease-in-out infinite}
+.bulb ellipse{filter:drop-shadow(0 0 5px var(--glow))}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.5}}
+.page{position:relative;z-index:1;max-width:56rem;margin-inline:auto;padding-block:clamp(20px,5vw,48px) clamp(24px,5vw,40px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{text-align:center;max-width:36rem;margin-inline:auto;margin-bottom:clamp(32px,6vw,56px)}
+.wreath{width:96px;height:auto;display:block;margin:0 auto 1rem}
+.kicker{font-family:var(--ui);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 1.1rem;font-weight:600;display:flex;align-items:center;justify-content:center;gap:.8rem}
+.kicker::before,.kicker::after{content:"";width:32px;height:1px;background:var(--gold);opacity:.7}
+h1{font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(2.4rem,8vw,4rem);line-height:1.1;margin:0 0 .5em;color:#FFF1C9;text-shadow:0 0 28px rgba(233,185,73,.45);text-wrap:balance}
+.lead{font-size:1.2rem;color:var(--muted);font-style:italic;margin:0}
+#status{font-family:var(--ui);font-size:.9rem;letter-spacing:.02em;color:var(--fg);margin:1.6rem 0 0;padding:.7rem 1.2rem;border:1px solid var(--gold);border-radius:999px;display:inline-block;background:var(--card)}
+
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:var(--row,150px);grid-auto-flow:dense;gap:14px;list-style:none;margin:0;padding:0}
+.grid li{display:flex;min-width:0}
+.sz-big{grid-column:span 2;grid-row:span 2}
+.sz-wide{grid-column:span 2}
+.sz-tall{grid-row:span 2}
+@media (max-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.sz-wide{grid-column:span 1}}
+.door{--bgA:#FFFFFF;--bgB:#FFF1E4;--fgc:#B3122B;--bd:#C8102E;--orn:#C9972B;--sub:#7A4A52;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;background:linear-gradient(160deg,var(--bgA),var(--bgB));border:2px solid var(--bd);border-radius:10px;color:var(--fgc);cursor:pointer;font:inherit;padding:8px;position:relative;transition:transform .18s ease,box-shadow .18s ease}
+.door.v-red{--bgA:#E0303F;--bgB:#A8122B;--fgc:#FFF8EE;--bd:#F2CF74;--orn:#F2CF74;--sub:#FFE3B0}
+.door.v-gold{--bgA:#F9DC86;--bgB:#D9A530;--fgc:#8E0F22;--bd:#FFF6DC;--orn:#8E0F22;--sub:#6E2A12}
+.door.v-white{--bgA:#FFFFFF;--bgB:#FFF1E4;--fgc:#B3122B;--bd:#C8102E;--orn:#C9972B;--sub:#7A4A52}
+.door.v-last{--bgA:#D62839;--bgB:#E9B949;--fgc:#FFFFFF;--bd:#FFFFFF;--orn:#FFF3D0;--sub:#FFF3D0;box-shadow:0 0 0 4px #F2CF74,0 16px 40px -12px rgba(168,18,43,.65)}
+.door::before{content:"";position:absolute;inset:5px;border:1px dashed color-mix(in srgb,var(--orn) 65%,transparent);border-radius:5px;pointer-events:none}
+.door .n{font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(1.9rem,6vw,2.8rem);line-height:1}
+.sz-big .n{font-size:clamp(4.5rem,16vw,8rem)}
+.sz-wide .n,.sz-tall .n{font-size:clamp(2.4rem,8vw,3.6rem)}
+.sz-big .s{font-size:.8rem}
+.door .s{font-family:var(--ui);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);font-weight:600}
+.door svg{position:absolute;top:10px}
+.door svg.lock{right:10px;width:15px;height:15px;color:var(--sub)}
+.door svg.orn{left:10px;width:19px;height:19px;color:var(--orn)}
+.sz-big svg.orn{left:18px;top:18px;width:34px;height:34px}
+.sz-big svg.lock{right:18px;top:18px;width:22px;height:22px}
+.door:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 12px 24px -10px rgba(168,18,43,.5)}
+.door:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.door.locked{filter:saturate(.85)}
+.door.ready{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px var(--gold)}50%{box-shadow:0 0 0 12px transparent}}
+.door.opened:not(.v-last){box-shadow:inset 0 0 0 3px rgba(255,255,255,.45)}
+.door.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+.panel{position:fixed;inset:0;z-index:20;background:var(--scrim);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sheet{background:var(--paper);color:var(--ink);border:1px solid var(--gold);border-radius:8px;max-width:30rem;width:100%;max-height:100%;overflow:auto;padding:clamp(28px,6vw,48px);text-align:center;box-shadow:inset 0 0 0 6px var(--paper),inset 0 0 0 7px var(--gold)}
+.panel[hidden]{display:none}
+.orn-big{display:flex;align-items:center;justify-content:center;gap:.9rem;margin:0 0 .8rem;color:var(--pa)}
+.orn-big::before,.orn-big::after{content:"";width:42px;height:1px;background:var(--gold)}
+.orn-big svg{width:34px;height:34px}
+.sheet h2{font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(1.8rem,6vw,2.4rem);color:var(--pa);margin:0 0 .6em;line-height:1.15}
+.sheet p{margin:0 0 1.2em;font-size:1.15rem}
+.btn{display:inline-block;font-family:var(--ui);font-weight:600;font-size:.95rem;letter-spacing:.04em;background:var(--pa);color:#fff;border:0;border-radius:999px;padding:.8em 1.8em;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.sign{font-family:var(--display);font-style:italic;color:var(--pa)}
+footer{text-align:center;margin-top:clamp(36px,6vw,64px);font-family:var(--ui);font-size:.8rem;letter-spacing:.06em;color:var(--muted)}
+.pines{position:relative;z-index:1;line-height:0;height:48px;overflow:hidden}
+.pines svg{display:block}
+.progress{margin:1.3rem auto 0;max-width:20rem}
+.progress .bar{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
+.progress .fill{height:100%;width:0;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c6));border-radius:999px;transition:width .6s ease}
+.progress p{margin:.5rem 0 0;font-family:var(--ui);font-size:.78rem;letter-spacing:.06em;color:var(--muted)}
+#fx{position:fixed;inset:0;z-index:30;pointer-events:none}
+.panel:not([hidden]) .sheet{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bulb,.door.ready,.door.shake,.panel:not([hidden]) .sheet{animation:none}.door,.progress .fill{transition:none}}
+</style>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="lights" id="lights" aria-hidden="true"></div>
+
+<div class="page">
+  <header>
+    <svg class="wreath" id="wreath" viewBox="-48 -46 96 104" aria-hidden="true"></svg>
+    <p class="kicker">Diciembre</p>
+    <h1>Un día, una sorpresa</h1>
+    <p class="lead">Una puerta por día, del 1 al 24 de diciembre. Cada una se abre cuando le toca.</p>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div class="progress" aria-hidden="true"><div class="bar"><div class="fill" id="fill"></div></div><p id="count"></p></div>
+  </header>
+  <ol class="grid" id="grid"></ol>
+  <footer>Hecho con cariño por Aaron, para Ari</footer>
+</div>
+<div class="pines" id="pines" aria-hidden="true"></div>
+
+<div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle" hidden>
+  <div class="sheet">
+    <div class="orn-big" id="porn"></div>
+    <h2 id="ptitle"></h2>
+    <p id="pmsg"></p>
+    <button class="btn" id="pclose" type="button">Cerrar</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  // Mensajes de cada puerta. Son provisionales: se pueden cambiar uno a uno.
+  var MESSAGES=[
+    "Empieza diciembre y empieza esta cuenta atrás. Cada día habrá algo pequeño para ti, para que llegues a Navidad sonriendo.",
+    "Hoy no hace falta hacer nada especial. Solo quería recordarte que pienso en ti.",
+    "Razón de hoy: porque contigo hasta un día cualquiera se vuelve un buen día.",
+    "Eres mi lugar favorito en el mundo.",
+    "Si hoy tienes un mal momento, recuerda que puedes contar conmigo. Siempre.",
+    "Un abrazo largo, de esos que no se cuentan. Imagina que te lo estoy dando ahora mismo.",
+    "Hoy te dejo una pregunta: ¿cuál es el lugar del mundo al que más ganas tienes de ir? Cuéntamelo.",
+    "Gracias por tu forma de ser.",
+    "Mini plan: una manta, algo caliente para beber y una película. ¿Cuándo lo hacemos?",
+    "Hoy estoy orgulloso de ti. Seguro que has hecho algo bien, como siempre.",
+    "Contigo todo pesa menos y se disfruta más.",
+    "Contigo, hasta los días grises tienen color.",
+    "Hoy quería escribirte solo una cosa: me gusta cómo eres.",
+    "Cada día me despierto contento sabiendo que te tengo en mi vida.",
+    "Una promesa pequeña: seguir eligiéndote cada día.",
+    "Si me dieran a elegir mil veces, te elegiría mil veces.",
+    "Si estuviéramos juntos ahora mismo, estaríamos haciendo el tonto, como siempre.",
+    "Hoy te regalo una frase: contigo, hasta lo cotidiano se vuelve especial.",
+    "Faltan pocos días para Navidad y lo único que quiero es pasarlos a tu lado.",
+    "Dentro de unos años quiero poder decirte que este fue el primero de muchos calendarios.",
+    "Hoy es el día más corto del año, y aun así contigo siempre se me hace corto.",
+    "Hoy solo quiero decirte lo de siempre: tamo mamor.",
+    "Mañana es Nochebuena. Hoy solo quería decirte que eres lo mejor de mi año.",
+    "Feliz Nochebuena, Ari. Gracias por existir y por dejarme formar parte de tu historia. Este calendario era una excusa para decirte, 24 veces, que te quiero.\n\nCon todo mi amor, Aaron."
+  ];
+  try{var ED=JSON.parse(localStorage.getItem('advEd')||'{}');Object.keys(ED).forEach(function(k){if(MESSAGES[k-1]!==undefined&&ED[k])MESSAGES[k-1]=ED[k]})}catch(e){}
+  var YEAR=2026, MONTH=11; // diciembre
+  // Orden irregular de las puertas y tamaños distintos. La del 24 es la más grande.
+  var ORDER=[13,4,24,9,21,2,17,7,11,19,1,22,6,15,3,12,23,8,16,5,20,10,18,14];
+  var SIZES={5:'sz-tall',12:'sz-tall',19:'sz-tall',9:'sz-wide',16:'sz-wide'};
+  var KEY='adviento-ari-abiertas';
+  var grid=document.getElementById('grid'), status=document.getElementById('status');
+  var panel=document.getElementById('panel'), ptitle=document.getElementById('ptitle'), pmsg=document.getElementById('pmsg'), pclose=document.getElementById('pclose'), porn=document.getElementById('porn');
+  var lastFocus=null, opened={};
+
+  try{opened=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){opened={}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(opened))}catch(e){}}
+
+  var FORCE=false;
+  function preview(){return FORCE||location.hash==='#preview'}
+  function unlocked(d){return preview()||new Date()>=new Date(YEAR,MONTH,d,0,0,0)}
+
+  var LOCK='<svg class="lock" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>';
+  // Ocho adornos que se repiten: estrella, corazón, pino, bola, vela, campana, copo y regalo.
+  var ICONS=[
+    "M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z",
+    "M12 20s-7-4.4-8.8-9C2 8 3.7 5 6.6 5c2 0 3.6 1.1 5.4 3.2C13.8 6.1 15.4 5 17.4 5 20.3 5 22 8 20.8 11 19 15.6 12 20 12 20z",
+    "M12 3l5 7h-3l4 6H6l4-6H7z M12 16v5",
+    "M12 8a6 6 0 1 0 0 12 6 6 0 0 0 0-12z M10.5 8V5.5h3V8 M12 5.5V3.5",
+    "M12 3.5c1.6 1.9 1.6 3.4 0 4.5-1.6-1.1-1.6-2.6 0-4.5z M9 11h6v10H9z M12 8v3",
+    "M6 17c1-2 1.5-4 1.5-7a4.5 4.5 0 0 1 9 0c0 3 .5 5 1.5 7z M10 19.5a2 2 0 0 0 4 0 M12 4.5V3",
+    "M12 3v18 M4.2 7.5l15.6 9 M4.2 16.5l15.6-9 M9.5 4.5L12 7l2.5-2.5 M9.5 19.5L12 17l2.5 2.5",
+    "M4 10h16v10H4z M3 7h18v3H3z M12 7v13 M12 7c-2-4-6-3-5 0 M12 7c2-4 6-3 5 0"
+  ];
+  function icon(d,cls,fill){
+    return '<svg class="'+cls+'" viewBox="0 0 24 24" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+ICONS[(d-1)%8]+'"/></svg>';
+  }
+
+  function render(){
+    var now=new Date(), d;
+    grid.innerHTML='';
+    for(var k=0;k<24;k++){
+      d=ORDER[k];
+      var li=document.createElement('li'), b=document.createElement('button');
+      li.className=d===24?'sz-big':(SIZES[d]||'');
+      b.type='button'; b.className='door '+(d===24?'v-last':'v-'+['red','gold','white','red','white','gold'][k%6]); b.setAttribute('data-day',d);
+      var isOpen=unlocked(d);
+      if(!isOpen) b.classList.add('locked');
+      if(opened[d]) b.classList.add('opened');
+      if(d===24) b.classList.add('last');
+      b.innerHTML=icon(d,'orn',!!opened[d])+(isOpen?'':LOCK)+'<span class="n">'+d+'</span><span class="s">'+(opened[d]?'abierta':(isOpen?'abrir':'dic'))+'</span>';
+      b.setAttribute('aria-label','Puerta '+d+(isOpen?(opened[d]?', abierta':', disponible'):', todavía cerrada'));
+      li.appendChild(b); grid.appendChild(li);
+    }
+    var cur=null;
+    if(!preview()){
+      var inDec=now.getFullYear()===YEAR&&now.getMonth()===MONTH;
+      if(now<new Date(YEAR,MONTH,1)){
+        var days=Math.ceil((new Date(YEAR,MONTH,1)-now)/86400000);
+        status.textContent=days===1?'Mañana se abre la primera puerta.':'Faltan '+days+' días para abrir la primera puerta.';
+      }else if(inDec&&now.getDate()<=24){
+        status.textContent='Hoy se abre la puerta '+now.getDate()+'.'; cur=now.getDate();
+      }else{
+        status.textContent='Ya se pueden abrir todas las puertas.';
+      }
+    }else{
+      status.textContent='Vista previa: todas las puertas están abiertas.';
+    }
+    if(cur){var el=grid.querySelector('[data-day="'+cur+'"]'); if(el&&!opened[cur]) el.classList.add('ready');}
+    var cnt=Object.keys(opened).length;
+    document.getElementById('fill').style.width=(cnt/24*100)+'%';
+    document.getElementById('count').textContent=cnt+' de 24 puertas abiertas';
+  }
+
+  function openPanel(d,btn){
+    lastFocus=btn;
+    porn.innerHTML=icon(d,'',true);
+    ptitle.textContent='Puerta '+d;
+    pmsg.innerHTML='';
+    MESSAGES[d-1].split('\n\n').forEach(function(t,i){
+      var p=document.createElement('span');
+      p.textContent=t; p.style.display='block';
+      if(i>0){p.className='sign'; p.style.marginTop='1em'}
+      pmsg.appendChild(p);
+    });
+    if(preview()){
+      pmsg.innerHTML='';
+      var ta=document.createElement('textarea');ta.value=MESSAGES[d-1];ta.rows=6;ta.setAttribute('aria-label','Texto del día '+d);
+      ta.style.cssText='width:100%;font:inherit;font-size:1rem;line-height:1.5;padding:.6em;border:1px solid #bbb;border-radius:10px;color:#222;background:#fff;resize:vertical';
+      var row=document.createElement('div');row.style.cssText='display:flex;gap:.6em;flex-wrap:wrap;margin-top:.8em';
+      function mk(t,f){var x=document.createElement('button');x.type='button';x.className='btn';x.textContent=t;x.style.padding='.6em 1.2em';x.addEventListener('click',f);row.appendChild(x);return x}
+      var msg=document.createElement('span');msg.style.cssText='display:block;margin-top:.6em;font-size:.9rem';
+      mk('Guardar',function(){MESSAGES[d-1]=ta.value;try{var e=JSON.parse(localStorage.getItem('advEd')||'{}');e[d]=ta.value;localStorage.setItem('advEd',JSON.stringify(e))}catch(x){}msg.textContent='Guardado en este navegador.'});
+      mk('Copiar todos los textos',function(){var all=MESSAGES.map(function(m,i){return 'Día '+(i+1)+': '+m}).join('\n\n');var ok=function(){msg.textContent='Copiado. Pégamelo en el chat y lo publico.'};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(all).then(ok,function(){ta.value=all;ta.select();msg.textContent='Selecciona y copia el texto.'})}else{ta.value=all;ta.select();msg.textContent='Selecciona y copia el texto.'}});
+      pmsg.appendChild(ta);pmsg.appendChild(row);pmsg.appendChild(msg);
+    }
+    if(d===24){var a=document.createElement('a');a.className='btn';a.href='corazon.html';a.target='_blank';a.rel='noopener';a.textContent='Abrir la sorpresa';a.style.display='inline-block';a.style.marginTop='1.2em';a.style.textDecoration='none';pmsg.appendChild(a)}
+    panel.hidden=false; pclose.focus();
+    var rb=btn.getBoundingClientRect(); opened[d]=true; save(); render();
+    if(window.fxBurst) window.fxBurst(rb.left+rb.width/2,rb.top+rb.height/2,d===24?170:55,d===24);
+  }
+  function closePanel(){
+    panel.hidden=true;
+    var el=lastFocus&&lastFocus.getAttribute?grid.querySelector('[data-day="'+lastFocus.getAttribute('data-day')+'"]'):null;
+    if(el) el.focus();
+  }
+
+  grid.addEventListener('click',function(e){
+    var b=e.target.closest('.door'); if(!b) return;
+    var d=+b.getAttribute('data-day');
+    if(unlocked(d)){ openPanel(d,b); }
+    else{
+      b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+      status.textContent='La puerta '+d+' se abre el '+d+' de diciembre.';
+    }
+  });
+  pclose.addEventListener('click',closePanel);
+  panel.addEventListener('click',function(e){if(e.target===panel) closePanel()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden) closePanel()});
+  window.addEventListener('hashchange',render);
+  // Truco de Aaron: 5 toques seguidos en el título desbloquean todas las puertas (para probar).
+  (function(){var h=document.querySelector('h1'),n=0,t;if(!h)return;h.addEventListener('click',function(){n++;clearTimeout(t);t=setTimeout(function(){n=0},1500);if(n>=5){n=0;FORCE=!FORCE;render()}})})();
+  function sizeRows(){
+    var cs=getComputedStyle(grid), cols=cs.gridTemplateColumns.split(' ').length||4, gap=parseFloat(cs.columnGap)||14;
+    var cell=(grid.clientWidth-gap*(cols-1))/cols;
+    grid.style.setProperty('--row',Math.round(cell*1.08)+'px');
+  }
+  sizeRows(); window.addEventListener('resize',sizeRows);
+  render();
+
+  /* ---------- Decoración ---------- */
+
+  // Corona de Navidad sobre el título.
+  (function(){
+    var s='', i, a;
+    for(i=0;i<24;i++){
+      a=i*15;
+      s+='<ellipse cx="0" cy="-30" rx="'+(i%2?5:6.5)+'" ry="'+(i%2?10:12.5)+'" transform="rotate('+a+') rotate('+(i%2?-28:28)+' 0 -30)" fill="'+(i%2?'var(--pine2)':'var(--pine)')+'"/>';
+    }
+    for(i=0;i<6;i++){
+      a=(i*60+20)*Math.PI/180;
+      s+='<circle cx="'+(Math.sin(a)*30).toFixed(1)+'" cy="'+(-Math.cos(a)*30).toFixed(1)+'" r="3.2" fill="var(--accent)"/>';
+    }
+    s+='<path d="M0 31C-16 19-23 38-8 40 -2 41 0 34 0 31Z" fill="var(--accent)"/><path d="M0 31C16 19 23 38 8 40 2 41 0 34 0 31Z" fill="var(--accent)"/>'
+      +'<path d="M-1 35L-9 52 -3 49 0 37ZM1 35L9 52 3 49 0 37Z" fill="var(--accent)" opacity=".85"/><circle cx="0" cy="33" r="3.4" fill="var(--gold)"/>';
+    document.getElementById('wreath').innerHTML=s;
+  })();
+
+  // Guirnalda de luces: se redibuja al cambiar el ancho de la pantalla.
+  function lights(){
+    var el=document.getElementById('lights'), w=Math.max(280,window.innerWidth);
+    var n=Math.max(4,Math.round(w/92)), sw=w/n, cols=['var(--l1)','var(--l2)','var(--l3)','var(--l4)'];
+    var path='M0 4', bulbs='', i, x1, mid;
+    for(i=0;i<n;i++){
+      x1=(i+1)*sw; mid=i*sw+sw/2;
+      path+=' Q'+mid.toFixed(1)+' 26 '+x1.toFixed(1)+' 4';
+      bulbs+='<g class="bulb" style="animation-delay:'+((i%5)*0.45).toFixed(2)+'s"><path d="M'+mid.toFixed(1)+' 15v6" stroke="var(--wire)" stroke-width="1.5" fill="none"/><ellipse cx="'+mid.toFixed(1)+'" cy="28" rx="5" ry="7" fill="'+cols[i%4]+'" stroke="var(--gold)" stroke-width="1"/></g>';
+    }
+    el.innerHTML='<svg width="'+w+'" height="44" viewBox="0 0 '+w+' 44"><path d="'+path+'" stroke="var(--wire)" stroke-width="1.5" fill="none"/>'+bulbs+'</svg>';
+  }
+
+  // Hilera de pinos al pie.
+  function pines(){
+    var el=document.getElementById('pines'), w=Math.max(280,window.innerWidth), hs=[30,40,26,36,32,42,28], s='', x=14, i=0, h;
+    while(x<w+20){
+      h=hs[i%hs.length];
+      s+='<path d="M'+x+' '+(48-h)+'L'+(x-11)+' 44H'+(x+11)+'Z" fill="'+(i%2?'var(--tree2)':'var(--tree1)')+'"/><rect x="'+(x-1.5)+'" y="44" width="3" height="4" fill="var(--wire)"/>';
+      x+=30; i++;
+    }
+    el.innerHTML='<svg width="'+w+'" height="48" viewBox="0 0 '+w+' 48">'+s+'</svg>';
+  }
+  lights(); pines();
+  var rt; window.addEventListener('resize',function(){clearTimeout(rt); rt=setTimeout(function(){lights(); pines()},150)});
+
+  // Nieve suave de fondo.
+  (function(){
+    var c=document.getElementById('snow'), ctx=c.getContext('2d'), W=0,H=0,flakes=[],col='rgba(255,255,255,.6)',tick=0;
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function size(){
+      var r=window.devicePixelRatio||1; W=window.innerWidth; H=window.innerHeight;
+      c.width=W*r; c.height=H*r; c.style.width=W+'px'; c.style.height=H+'px'; ctx.setTransform(r,0,0,r,0,0);
+      var n=Math.round(Math.min(60,W/16)), i; flakes=[];
+      for(i=0;i<n;i++) flakes.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.4,v:.25+Math.random()*.7,s:Math.random()*6.28});
+    }
+    function draw(){
+      if(tick%30===0){var v=getComputedStyle(document.documentElement).getPropertyValue('--snow').trim(); if(v) col=v;}
+      ctx.clearRect(0,0,W,H); ctx.fillStyle=col;
+      flakes.forEach(function(f){ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,6.283); ctx.fill()});
+    }
+    function loop(){
+      tick++;
+      flakes.forEach(function(f){f.y+=f.v; f.s+=.01; f.x+=Math.sin(f.s)*.3; if(f.y>H+5){f.y=-5; f.x=Math.random()*W}});
+      draw(); requestAnimationFrame(loop);
+    }
+    size(); draw();
+    if(!reduce) requestAnimationFrame(loop);
+    var st; window.addEventListener('resize',function(){clearTimeout(st); st=setTimeout(function(){size(); draw()},150)});
+  })();
+
+  // Confeti de corazones y estrellas al abrir una puerta, y destellos que siguen al ratón.
+  (function(){
+    var c=document.getElementById('fx'), ctx=c.getContext('2d'), W=0,H=0,parts=[],running=false,acc='#8A2F41',gold='#A57F48',last=0;
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var HEART=new Path2D('M12 20s-7-4.4-8.8-9C2 8 3.7 5 6.6 5c2 0 3.6 1.1 5.4 3.2C13.8 6.1 15.4 5 17.4 5 20.3 5 22 8 20.8 11 19 15.6 12 20 12 20z');
+    var STAR=new Path2D('M12 2l2 8 8 2-8 2-2 8-2-8-8-2 8-2z');
+    function size(){var r=window.devicePixelRatio||1;W=window.innerWidth;H=window.innerHeight;c.width=W*r;c.height=H*r;c.style.width=W+'px';c.style.height=H+'px';ctx.setTransform(r,0,0,r,0,0)}
+    var pal=[];
+    function colors(){var cs=getComputedStyle(document.documentElement);acc=cs.getPropertyValue('--accent').trim()||acc;gold=cs.getPropertyValue('--gold').trim()||gold;pal=[1,2,3,4,5,6].map(function(i){return cs.getPropertyValue('--c'+i).trim()||gold})}
+    function frame(){
+      ctx.clearRect(0,0,W,H);
+      parts=parts.filter(function(p){return p.life>0&&p.y<H+40});
+      parts.forEach(function(p){
+        p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.life-=p.dec;p.a+=p.rot;
+        ctx.save();ctx.globalAlpha=Math.max(0,Math.min(1,p.life));ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.scale(p.s/24,p.s/24);ctx.translate(-12,-12);
+        ctx.fillStyle=p.c;ctx.fill(p.t==='h'?HEART:STAR);ctx.restore();
+      });
+      if(parts.length){requestAnimationFrame(frame)}else{running=false;ctx.clearRect(0,0,W,H)}
+    }
+    function start(){if(!running){running=true;requestAnimationFrame(frame)}}
+    window.fxBurst=function(x,y,n,big){
+      if(reduce) return; colors(); var i,a,sp;
+      for(i=0;i<n;i++){a=Math.random()*6.283;sp=1.5+Math.random()*(big?6:3.4);
+        parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-2.5,g:.09,life:1,dec:.01+Math.random()*.012,s:7+Math.random()*(big?14:9),t:Math.random()<.6?'h':'s',c:pal.length?pal[Math.floor(Math.random()*pal.length)]:acc,rot:(Math.random()-.5)*.12,a:Math.random()*6.283});}
+      start();
+    };
+    window.addEventListener('pointermove',function(e){
+      if(reduce||e.pointerType!=='mouse') return; var t=Date.now(); if(t-last<55) return; last=t; colors();
+      parts.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*.8,vy:Math.random()*.6,g:.02,life:.9,dec:.03,s:5+Math.random()*5,t:'s',c:gold,rot:.04,a:0}); start();
+    });
+    size(); window.addEventListener('resize',size);
+  })();
+})();
+</script>
+
+</body>
+</html>

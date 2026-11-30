@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>[hidden]{display:none!important}body{margin:0}</style>
+</head>
+<body>
+<title>Te amo en 100 idiomas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,300;1,9..144,400&family=Hanken+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: título arriba, un corazón hecho con 100 «te amo» que aparecen de abajo hacia arriba, el idioma de la palabra tocada debajo y una despedida. Fondo vino con resplandores rojo y dorado; palabras en blanco, dorado y rosa. */
+:root{
+  --bg:#16050A; --fg:#FFF3E6; --muted:#E7BFC4; --red:#FF6B7F; --gold:#F2CF74; --white:#FFF8EE; --rose:#FFB3BE;
+  --display:'Fraunces',Georgia,'Times New Roman',serif;
+  --ui:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI','Noto Sans',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);font-family:var(--ui);-webkit-text-size-adjust:100%;overflow-x:hidden;
+  background:radial-gradient(60% 38% at 50% 42%,rgba(214,40,57,.38),transparent 72%),radial-gradient(55% 30% at 90% 0%,rgba(233,185,73,.22),transparent 70%),radial-gradient(55% 30% at 8% 0%,rgba(214,40,57,.2),transparent 70%),linear-gradient(180deg,#14040A,#2A0812 55%,#17050C);background-color:var(--bg)}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+.page{position:relative;z-index:1;max-width:60rem;margin-inline:auto;padding-block:clamp(28px,6vw,64px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));text-align:center}
+.kicker{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 1rem;display:flex;align-items:center;justify-content:center;gap:.8rem}
+.kicker::before,.kicker::after{content:"";width:32px;height:1px;background:var(--gold);opacity:.7}
+h1{font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(2.2rem,8vw,3.8rem);line-height:1.1;margin:0 0 .4em;color:#FFF1C9;text-shadow:0 0 30px rgba(233,185,73,.45);text-wrap:balance}
+.lead{font-family:var(--display);font-style:italic;font-size:1.15rem;color:var(--muted);margin:0}
+
+.stage{position:relative;width:100%;max-width:760px;margin:clamp(20px,4vw,40px) auto 0;transform-origin:50% 55%}
+.stage.live{animation:heartbeat 2s ease-in-out infinite}
+@keyframes heartbeat{0%,45%,100%{transform:scale(1)}12%{transform:scale(1.035)}28%{transform:scale(1.012)}}
+.outline{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;animation:fadein 2s ease both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.words{position:absolute;inset:0}
+.w{text-shadow:0 0 10px rgba(255,107,127,.55);position:absolute;translate:-50% -50%;white-space:nowrap;line-height:1;font-weight:600;color:var(--wc,#fff);cursor:pointer;transition:scale .15s ease,color .15s ease,text-shadow .15s ease;user-select:none;-webkit-tap-highlight-color:transparent}
+.w:hover{scale:1.35;color:#fff;text-shadow:0 0 12px var(--gold),0 0 24px rgba(255,107,127,.8);z-index:2}
+.enter .w{animation:rise .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;translate:-50% calc(-50% + 46px);scale:.6}to{opacity:1;translate:-50% -50%;scale:1}}
+.live .w{animation:glint 7s ease-in-out infinite;animation-delay:var(--gd,0s)}
+@keyframes glint{0%,58%,100%{text-shadow:0 0 0 transparent}74%{color:#fff;text-shadow:0 0 10px var(--gold),0 0 22px rgba(255,107,127,.85)}}
+
+#cap{min-height:5.2rem;margin:clamp(20px,4vw,36px) auto 0;max-width:30rem}
+#cap .hint{color:var(--muted);font-size:.95rem}
+#cap .lang{display:block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
+#cap .phr{display:block;font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(1.8rem,6vw,2.6rem);color:var(--white);line-height:1.2;margin-top:.2rem}
+.btn{display:inline-block;margin-top:1rem;font-family:var(--ui);font-weight:600;font-size:.92rem;letter-spacing:.05em;background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:.7em 1.6em;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--gold);color:#3B0F18}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.end{font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.35;margin:clamp(32px,6vw,56px) 0 0;color:#FFF1C9}
+.end small{display:block;font-family:var(--ui);font-style:normal;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:.8rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.stage.live,.enter .w,.live .w,.outline{animation:none}}
+</style>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<main class="page">
+  <header>
+    <p class="kicker">24 de diciembre</p>
+    <h1>Te amo en 100 idiomas</h1>
+    <p class="lead">Cien maneras de decir lo mismo, y todas son para ti.</p>
+  </header>
+
+  <div class="stage" id="stage" role="img" aria-label="Un corazón formado por la frase «te amo» escrita en 100 idiomas">
+    <svg class="outline" id="outline" aria-hidden="true"></svg>
+    <div class="words" id="words"></div>
+  </div>
+
+  <p id="cap" role="status" aria-live="polite"><span class="hint">Toca una palabra para ver en qué idioma está.</span></p>
+  <button class="btn" id="replay" type="button">Volver a verlo</button>
+
+  <p class="end">Te amo, Ari.<small>Con todo mi amor, Aaron</small></p>
+  <ul class="sr" id="sr"></ul>
+</main>
+
+<script>
+(function(){
+  // [idioma, código, «te amo»]
+  var L=[
+    ["Español","es","Te amo"],["Catalán","ca","T'estimo"],["Gallego","gl","Quérote"],["Euskera","eu","Maite zaitut"],
+    ["Inglés","en","I love you"],["Francés","fr","Je t'aime"],["Italiano","it","Ti amo"],["Portugués","pt","Eu te amo"],
+    ["Alemán","de","Ich liebe dich"],["Neerlandés","nl","Ik hou van je"],["Sueco","sv","Jag älskar dig"],["Noruego","no","Jeg elsker deg"],
+    ["Danés","da","Jeg elsker dig"],["Islandés","is","Ég elska þig"],["Finés","fi","Minä rakastan sinua"],["Estonio","et","Ma armastan sind"],
+    ["Letón","lv","Es tevi mīlu"],["Lituano","lt","Aš tave myliu"],["Polaco","pl","Kocham cię"],["Checo","cs","Miluji tě"],
+    ["Eslovaco","sk","Ľúbim ťa"],["Húngaro","hu","Szeretlek"],["Rumano","ro","Te iubesc"],["Búlgaro","bg","Обичам те"],
+    ["Serbio","sr","Волим те"],["Croata","hr","Volim te"],["Esloveno","sl","Ljubim te"],["Macedonio","mk","Те сакам"],
+    ["Albanés","sq","Të dua"],["Griego","el","Σ' αγαπώ"],["Ruso","ru","Я тебя люблю"],["Ucraniano","uk","Я тебе кохаю"],
+    ["Bielorruso","be","Я цябе кахаю"],["Turco","tr","Seni seviyorum"],["Azerí","az","Səni sevirəm"],["Georgiano","ka","მიყვარხარ"],
+    ["Armenio","hy","Ես քեզ սիրում եմ"],["Hebreo","he","אני אוהב אותך"],["Árabe","ar","أحبك"],["Persa","fa","دوستت دارم"],
+    ["Urdu","ur","مجھے تم سے محبت ہے"],["Hindi","hi","मैं तुमसे प्यार करता हूँ"],["Bengalí","bn","আমি তোমাকে ভালোবাসি"],["Panyabí","pa","ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ"],
+    ["Guyaratí","gu","હું તને પ્રેમ કરું છું"],["Maratí","mr","मी तुझ्यावर प्रेम करतो"],["Tamil","ta","நான் உன்னை காதலிக்கிறேன்"],["Telugu","te","నేను నిన్ను ప్రేమిస్తున్నాను"],
+    ["Canarés","kn","ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ"],["Malayalam","ml","ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു"],["Cingalés","si","මම ඔබට ආදරෙයි"],["Nepalí","ne","म तिमीलाई माया गर्छु"],
+    ["Tailandés","th","ผมรักคุณ"],["Vietnamita","vi","Anh yêu em"],["Camboyano","km","ខ្ញុំស្រលាញ់អ្នក"],["Lao","lo","ຂ້ອຍຮັກເຈົ້າ"],
+    ["Birmano","my","ချစ်တယ်"],["Indonesio","id","Aku cinta kamu"],["Malayo","ms","Saya cinta padamu"],["Filipino","fil","Mahal kita"],
+    ["Chino mandarín","zh","我爱你"],["Cantonés","yue","我愛你"],["Japonés","ja","愛してる"],["Coreano","ko","사랑해"],
+    ["Mongol","mn","Би чамд хайртай"],["Kazajo","kk","Мен сені жақсы көремін"],["Uzbeko","uz","Men seni sevaman"],["Tayiko","tg","Ман туро дӯст медорам"],
+    ["Kurdo","ku","Ez ji te hez dikim"],["Suajili","sw","Nakupenda"],["Zulú","zu","Ngiyakuthanda"],["Xhosa","xh","Ndiyakuthanda"],
+    ["Afrikáans","af","Ek is lief vir jou"],["Amhárico","am","እወድሻለሁ"],["Hausa","ha","Ina son ki"],["Yoruba","yo","Mo nifẹ rẹ"],
+    ["Igbo","ig","Ahụrụ m gị n'anya"],["Somalí","so","Waan ku jeclahay"],["Malgache","mg","Tiako ianao"],["Maorí","mi","E aroha ana ahau ki a koe"],
+    ["Hawaiano","haw","Aloha au iā ʻoe"],["Samoano","sm","Ou te alofa ia te oe"],["Tongano","to","ʻOku ou ʻofa ʻiate koe"],["Fiyiano","fj","Au domoni iko"],
+    ["Maltés","mt","Inħobbok"],["Irlandés","ga","Tá grá agam duit"],["Galés","cy","Dw i'n dy garu di"],["Gaélico escocés","gd","Tha gaol agam ort"],
+    ["Bretón","br","Karout a ran ac'h"],["Occitano","oc","T'aimi"],["Corso","co","Ti tengu cara"],["Latín","la","Te amo"],
+    ["Esperanto","eo","Mi amas vin"],["Yidis","yi","איך האב דיך ליב"],["Luxemburgués","lb","Ech hunn dech gär"],["Frisón","fy","Ik hâld fan dy"],
+    ["Feroés","fo","Eg elski teg"],["Quechua","qu","Munakuyki"],["Guaraní","gn","Rohayhu"],["Náhuatl","nah","Nimitztlazohtla"]
+  ];
+  var N=L.length, RTL={he:1,ar:1,fa:1,ur:1,yi:1};
+
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var stage=document.getElementById('stage'), box=document.getElementById('words'), outline=document.getElementById('outline');
+  var cap=document.getElementById('cap'), replay=document.getElementById('replay');
+  var PAL=['#FFF8EE','#F2CF74','#FF6B7F','#FFF8EE','#FFB3BE','#F2CF74','#FFF8EE','#FF6B7F'];
+  var liveT=null;
+
+  // Orden mezclado pero fijo.
+  var ORDER=[], i, seed=7;
+  for(i=0;i<N;i++) ORDER.push(i);
+  for(i=N-1;i>0;i--){seed=(seed*1664525+1013904223)%4294967296; var j=seed%(i+1), t=ORDER[i]; ORDER[i]=ORDER[j]; ORDER[j]=t;}
+
+  // Contorno del corazón.
+  var pts=[], a, minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
+  for(a=0;a<=6.2832;a+=.02){
+    var px=16*Math.pow(Math.sin(a),3), py=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a));
+    pts.push([px,py]); if(px<minX)minX=px; if(px>maxX)maxX=px; if(py<minY)minY=py; if(py>maxY)maxY=py;
+  }
+  var mctx=document.createElement('canvas').getContext('2d');
+
+  function layout(){
+    var W=Math.min(stage.clientWidth||320,760), k=W/(maxX-minX), st=W<520?1.2:1, sy=k*st, H=(maxY-minY)*sy;
+    stage.style.height=H+'px';
+    var poly=pts.map(function(p){return [(p[0]-minX)*k,(p[1]-minY)*sy]});
+    outline.setAttribute('viewBox','0 0 '+W+' '+H);
+    outline.innerHTML='<polygon points="'+poly.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')+'" fill="none" stroke="none"/>';
+
+    function scan(y){
+      var xs=[], n=poly.length, q, p1, p2;
+      for(q=0;q<n-1;q++){
+        p1=poly[q]; p2=poly[q+1];
+        if((p1[1]<=y&&p2[1]>y)||(p2[1]<=y&&p1[1]>y)) xs.push(p1[0]+(y-p1[1])*(p2[0]-p1[0])/(p2[1]-p1[1]));
+      }
+      xs.sort(function(m,n2){return m-n2});
+      var out=[]; for(q=0;q+1<xs.length;q+=2) out.push([xs[q],xs[q+1]]);
+      return out;
+    }
+    function widthOf(txt,fs){mctx.font='600 '+fs+'px "Hanken Grotesk",system-ui,sans-serif';return mctx.measureText(txt).width*1.05}
+
+    function plan(fs){
+      var rh=fs*1.22, pad=fs*.1, slots=[], yc, iv, q, s, k=0, gapMin=fs*.4, cnt=0;
+      for(yc=rh*.6;yc<H-rh*.3;yc+=rh){
+        iv=scan(yc);
+        for(q=0;q<iv.length;q++){
+          var av=iv[q][1]-iv[q][0]-2*pad;
+          if(av>fs*2) slots.push({y:yc,a:iv[q][0]+pad,w:av,items:[],sum:0});
+        }
+      }
+      for(s=0;s<slots.length;s++){
+        var sl=slots[s], n=0;
+        while(true){
+          var t, ix=-1, wd=0;
+          for(t=0;t<14;t++){
+            var cx=ORDER[(k+t)%N], cw=widthOf(L[cx][2],fs);
+            if(sl.sum+cw+gapMin*n<=sl.w){ix=cx; wd=cw; break}
+          }
+          if(ix<0) break;
+          sl.items.push(ix); sl.sum+=wd; n++; k+=t+1;
+        }
+        cnt+=n;
+      }
+      return cnt>=N*1.5?{slots:slots,fs:fs}:null;
+    }
+    var best=null, fs;
+    for(fs=Math.min(30,W/14);fs>=5;fs-=.4){best=plan(fs); if(best) break;}
+    if(!best){best=plan(5)}
+    if(!best){return}
+
+    box.innerHTML='';
+    var items=[];
+    best.slots.forEach(function(sl){
+      var n=sl.items.length; if(!n) return;
+      var gap=n>1?Math.min((sl.w-sl.sum)/(n-1),best.fs*1.2):0, used=sl.sum+gap*(n-1), x=sl.a+(sl.w-used)/2;
+      sl.items.forEach(function(ix){
+        var w=widthOf(L[ix][2],best.fs);
+        items.push({ix:ix,x:x+w/2,y:sl.y}); x+=w+gap;
+      });
+    });
+    items.forEach(function(it,o){
+      var d=L[it.ix], el=document.createElement('span');
+      el.className='w'; el.textContent=d[2]; el.lang=d[1]; if(RTL[d[1]]) el.dir='rtl';
+      el.setAttribute('data-i',it.ix);
+      el.style.left=it.x.toFixed(1)+'px'; el.style.top=it.y.toFixed(1)+'px'; el.style.fontSize=best.fs.toFixed(1)+'px';
+      var r=(H-it.y)/H;
+      el.style.setProperty('--d',(r*4.6+(it.ix%7)*.035).toFixed(2)+'s');
+      el.style.setProperty('--gd',(r*3.6).toFixed(2)+'s');
+      el.style.setProperty('--wc',PAL[(it.ix*5+o)%PAL.length]);
+      box.appendChild(el);
+    });
+  }
+
+  function play(){
+    clearTimeout(liveT);
+    stage.classList.remove('live'); stage.classList.remove('enter');
+    void stage.offsetWidth;
+    if(reduce){stage.classList.add('live'); return}
+    stage.classList.add('enter');
+    liveT=setTimeout(function(){stage.classList.remove('enter'); stage.classList.add('live')},6600);
+  }
+
+  // Corazones y destellos que suben desde abajo, y estallido al tocar una palabra.
+  var c=document.getElementById('fx'), ctx=c.getContext('2d'), W2=0,H2=0, parts=[], amb=[];
+  var HEART=new Path2D('M12 20s-7-4.4-8.8-9C2 8 3.7 5 6.6 5c2 0 3.6 1.1 5.4 3.2C13.8 6.1 15.4 5 17.4 5 20.3 5 22 8 20.8 11 19 15.6 12 20 12 20z');
+  var STAR=new Path2D('M12 2l2 8 8 2-8 2-2 8-2-8-8-2 8-2z');
+  var COLS=['#FF6B7F','#F2CF74','#FFF8EE','#FFB3BE'];
+  function size2(){
+    var r=window.devicePixelRatio||1,n,q;
+    W2=window.innerWidth; H2=window.innerHeight; c.width=W2*r; c.height=H2*r; c.style.width=W2+'px'; c.style.height=H2+'px'; ctx.setTransform(r,0,0,r,0,0);
+    amb=[]; n=Math.round(Math.min(26,W2/36));
+    for(q=0;q<n;q++) amb.push({x:Math.random()*W2,y:Math.random()*H2,s:7+Math.random()*12,v:.25+Math.random()*.6,sw:Math.random()*6.283,t:Math.random()<.65?'h':'s',c:COLS[q%4]});
+  }
+  function shape(x,y,s,rot,fill,type,alpha){ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);ctx.rotate(rot);ctx.scale(s/24,s/24);ctx.translate(-12,-12);ctx.fillStyle=fill;ctx.fill(type==='h'?HEART:STAR);ctx.restore()}
+  function frame(){
+    ctx.clearRect(0,0,W2,H2);
+    amb.forEach(function(p){p.y-=p.v;p.sw+=.014;p.x+=Math.sin(p.sw)*.4;if(p.y<-20){p.y=H2+20;p.x=Math.random()*W2}shape(p.x,p.y,p.s,0,p.c,p.t,.28)});
+    parts=parts.filter(function(p){return p.life>0});
+    parts.forEach(function(p){p.vy+=.09;p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.life-=p.dec;p.a+=p.rot;shape(p.x,p.y,p.s,p.a,p.c,p.t,Math.max(0,Math.min(1,p.life)))});
+    requestAnimationFrame(frame);
+  }
+  function burst(x,y,n){
+    if(reduce) return; var q,an,sp;
+    for(q=0;q<n;q++){an=Math.random()*6.283;sp=1.5+Math.random()*4;
+      parts.push({x:x,y:y,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp-2.5,life:1,dec:.012+Math.random()*.012,s:7+Math.random()*10,t:Math.random()<.6?'h':'s',c:COLS[Math.floor(Math.random()*4)],rot:(Math.random()-.5)*.12,a:Math.random()*6.283});}
+  }
+
+  box.addEventListener('click',function(e){
+    var w=e.target.closest('.w'); if(!w) return;
+    var d=L[+w.getAttribute('data-i')];
+    cap.innerHTML='';
+    var s1=document.createElement('span'); s1.className='lang'; s1.textContent=d[0];
+    var s2=document.createElement('span'); s2.className='phr'; s2.textContent=d[2]; s2.lang=d[1]; if(RTL[d[1]]) s2.dir='rtl';
+    cap.appendChild(s1); cap.appendChild(s2);
+    var r=w.getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/2,18);
+    if(w.animate&&!reduce) w.animate([{scale:1},{scale:1.9},{scale:1}],{duration:500,easing:'ease-out'});
+  });
+  replay.addEventListener('click',function(){layout(); play()});
+
+  var sr=document.getElementById('sr');
+  L.forEach(function(d){var li=document.createElement('li'); li.lang=d[1]; li.textContent=d[0]+': '+d[2]; sr.appendChild(li)});
+
+  var rt; window.addEventListener('resize',function(){clearTimeout(rt); rt=setTimeout(function(){layout(); size2()},180)});
+  size2(); if(!reduce) requestAnimationFrame(frame);
+
+  function start(){layout(); play()}
+  var started=false;
+  function once(){if(!started){started=true; start()}}
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(once); setTimeout(once,1200)} else once();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>[hidden]{display:none!important}body{margin:0}</style>
+</head>
+<body>
+<title>Una carta para ti</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Hanken+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: una sola columna estrecha, como una hoja de carta; bandas de fondo alternas por sección; texto 80 %, ilustraciones pequeñas 20 %. */
+:root{
+  --bg:#FBF3F1; --bg2:#F3E0DE; --fg:#3A2429; --muted:#7C5A60;
+  --accent:#8A2F41; --on-accent:#FFF6F3; --gold:#A57F48; --card:#FFF9F7; --line:#E4C9C6;
+  --band:#6A2233; --band-fg:#FBEDEA; --band-gold:#E3C592;
+  --display:'Fraunces',Georgia,'Times New Roman',serif;
+  --body:'Newsreader',Georgia,'Times New Roman',serif;
+  --ui:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1D1014; --bg2:#27151A; --fg:#F2E4E1; --muted:#BFA0A4;
+  --accent:#E58A9B; --on-accent:#2A1016; --gold:#D2B07A; --card:#2A171D; --line:#4A2A32;
+  --band:#3D1621; --band-fg:#FBEDEA; --band-gold:#E3C592; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1D1014; --bg2:#27151A; --fg:#F2E4E1; --muted:#BFA0A4;
+  --accent:#E58A9B; --on-accent:#2A1016; --gold:#D2B07A; --card:#2A171D; --line:#4A2A32;
+  --band:#3D1621; --band-fg:#FBEDEA; --band-gold:#E3C592; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:19px;line-height:1.7;margin:0}
+section{padding-block:clamp(64px,10vw,120px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:38rem;margin-inline:auto;min-width:0}
+.alt{background:var(--bg2)}
+.night{background:var(--band);color:var(--band-fg)}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.12;text-wrap:balance;margin:0 0 .6em;color:var(--accent)}
+h1{font-size:clamp(2.6rem,9vw,4.6rem);font-style:italic;font-weight:300}
+h2{font-size:clamp(1.9rem,5.5vw,2.6rem);font-style:italic;font-weight:300}
+.night h2{color:var(--band-gold)}
+.kicker{font-family:var(--ui);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 1.2rem;font-weight:600}
+.night .kicker{color:var(--band-gold)}
+p{margin:0 0 1.15em}
+.lead{font-size:1.3rem;font-style:italic;color:var(--muted)}
+.sign{font-family:var(--display);font-style:italic;font-size:1.35rem;color:var(--accent);margin-top:1.8rem}
+.ph{background:color-mix(in srgb,var(--gold) 22%,transparent);border-radius:3px;padding:0 .25em;font-family:var(--ui);font-size:.8em;font-weight:500;letter-spacing:.01em}
+.night .ph{background:rgba(227,197,146,.2)}
+.btn{display:inline-block;font-family:var(--ui);font-weight:600;font-size:.95rem;letter-spacing:.04em;background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:.85em 1.8em;text-decoration:none;cursor:pointer;margin-top:1.2rem}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn.light{background:var(--band-fg);color:var(--band)}
+.next{text-align:center}
+.art{display:block;margin-inline:auto;color:var(--accent);max-width:100%}
+.night .art{color:var(--band-gold)}
+.interlude{padding:clamp(36px,6vw,64px) max(16px,env(safe-area-inset-left,0px));text-align:center;font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(1.3rem,4vw,1.8rem);color:var(--gold);text-wrap:balance;line-height:1.4}
+.interlude span{display:block;max-width:34rem;margin-inline:auto}
+.interlude::before{content:"";display:block;width:48px;height:1px;background:var(--gold);margin:0 auto 1.6rem}
+
+/* portada */
+.cover{text-align:center;padding-block:clamp(48px,8vw,96px) clamp(64px,10vw,110px)}
+.cover .art{width:min(100%,520px);margin-bottom:2.4rem}
+.cover .lead{max-width:28rem;margin-inline:auto}
+.paper details.secret{margin:1.8rem 0 2rem;border:1px solid var(--gold);border-radius:10px;background:linear-gradient(160deg,var(--bg2),var(--card));overflow:hidden}
+.paper details.secret summary{padding:1.05rem 1.2rem;justify-content:center;align-items:center;gap:.7rem;font-style:italic;font-size:1.2rem;color:var(--accent)}
+.paper details.secret summary::after{content:none}
+.paper details.secret summary svg{width:20px;height:20px;flex:none;color:var(--accent)}
+.paper details.secret .hint{font-family:var(--ui);font-style:normal;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.paper details.secret[open] .hint{display:none}
+.secret-body{padding:.4rem clamp(18px,5vw,36px) 1.8rem;text-align:center;border-top:1px solid var(--line);margin-inline:clamp(18px,5vw,36px);padding-inline:0}
+.secret-body p{margin:1.2rem 0 0;color:var(--fg)}
+.secret-body .num{display:inline-block;font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(1.9rem,7vw,2.6rem);line-height:1.15;color:var(--accent);margin-top:.15em}
+.secret-body .love{font-family:var(--display);font-style:italic;font-size:1.6rem;color:var(--accent);margin-top:1.4rem}
+.paper details.secret[open] .secret-body{animation:reveal .6s ease both}
+@keyframes reveal{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.paper details.secret[open] .secret-body{animation:none}}
+
+/* carta */
+.paper{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:clamp(28px,6vw,56px)}
+.paper .art{width:120px;margin-top:2rem}
+
+/* película */
+.scenes{display:grid;gap:18px;margin:2rem 0}
+.scene{display:grid;grid-template-columns:72px 1fr;gap:20px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:22px}
+.scene svg{width:72px;height:auto}
+.scene h3{font-family:var(--display);font-size:1.25rem;font-weight:600;margin:0 0 .4em;color:var(--accent);line-height:1.25}
+.scene p{margin:0;font-size:1.02rem;line-height:1.6}
+.scene > div{min-width:0}
+@media (max-width:480px){.scene{grid-template-columns:1fr}.scene svg{width:56px}}
+
+blockquote{margin:2rem 0;padding:0 0 0 1.2rem;border-left:2px solid var(--gold);font-family:var(--display);font-style:italic;font-weight:300;font-size:1.45rem;line-height:1.4;color:var(--accent)}
+.band-img{height:90px;margin-bottom:2rem}
+
+/* música */
+.songs{list-style:none;margin:2rem 0 1rem;padding:0}
+.song{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0;border-top:1px solid rgba(227,197,146,.3)}
+.song:last-child{border-bottom:1px solid rgba(227,197,146,.3)}
+.song > div{min-width:0}
+.song h3{font-family:var(--display);font-size:1.25rem;font-weight:400;margin:0;color:var(--band-fg);line-height:1.25}
+.song .by{margin:.15em 0 0;font-family:var(--ui);font-size:.78rem;letter-spacing:.06em;color:var(--band-gold)}
+.song .why{margin:.45em 0 0;font-size:1rem;font-style:italic;opacity:.92;line-height:1.5}
+.listen{flex:none;font-family:var(--ui);font-weight:600;font-size:.78rem;letter-spacing:.06em;border:1px solid var(--band-gold);color:var(--band-gold);border-radius:999px;padding:.55em 1.1em;text-decoration:none}
+.listen:hover{background:var(--band-gold);color:var(--band)}
+.listen:focus-visible{outline:3px solid var(--band-gold);outline-offset:3px}
+@media (max-width:480px){.song{flex-direction:column;align-items:flex-start}}
+
+/* efectos e interacción */
+#fx{position:fixed;inset:0;z-index:30;pointer-events:none}
+#prog{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--accent));z-index:40}
+.scene{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.scene:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 12px 26px -14px rgba(58,36,41,.45)}
+.btn{transition:transform .15s ease,filter .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.96)}
+.song{transition:background .2s ease,padding-left .2s ease}
+.song:hover{background:rgba(255,255,255,.06);padding-left:.6rem}
+.beat{transform-box:fill-box;transform-origin:center;animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{0%,60%,100%{transform:scale(1)}15%{transform:scale(1.28)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+.tw{animation:twk 3s ease-in-out infinite}
+@keyframes twk{0%,100%{opacity:.7}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.beat,.tw{animation:none}.scene,.btn,.song{transition:none}}
+
+/* razones */
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:1.05rem 0;font-family:var(--display);font-size:1.2rem;display:flex;justify-content:space-between;gap:1rem;align-items:center;color:var(--fg)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--ui);color:var(--gold);font-size:1.4rem;flex:none}
+details[open] summary{color:var(--accent)}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 1.2rem;color:var(--muted)}
+
+/* final */
+.final{text-align:center}
+.final .wrap{text-align:left}
+.final .art{width:150px;margin:2.2rem auto 0}
+.big{font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(2rem,7vw,3rem);color:var(--accent);line-height:1.15;margin:1.6rem 0;text-wrap:balance}
+#surprise{margin-top:1.6rem;padding:1.4rem 1.6rem;border:1px solid var(--gold);border-radius:4px;background:var(--card);text-align:center;font-family:var(--display);font-style:italic;font-size:1.3rem;color:var(--accent)}
+footer{text-align:center;padding:2rem 16px 3rem;font-family:var(--ui);font-size:.8rem;color:var(--muted);letter-spacing:.06em}
+</style>
+
+<section class="cover" id="inicio">
+  <div class="wrap">
+    <svg class="art" viewBox="0 0 520 190" role="img" aria-label="Dos figuras de la mano bajo las estrellas" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <g class="tw" stroke-width="1.5" opacity=".7">
+        <path d="M60 30l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><path d="M450 24l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M380 70l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M130 80l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+      </g>
+      <circle cx="232" cy="78" r="13"/><path d="M232 92v44M232 104l-24 18M232 104l30 4M232 136l-14 40M232 136l12 40"/>
+      <circle cx="298" cy="82" r="13"/><path d="M298 96v40M298 106l-34 2M298 106l24 16M298 136l-12 40M298 136l14 40"/>
+      <path d="M262 108l-4 0" />
+      <path d="M40 182h440" stroke-width="1.2" opacity=".5"/>
+      <path class="beat" d="M260 52c-5-8-17-4-14 5 2 6 14 12 14 12s12-6 14-12c3-9-9-13-14-5z" fill="currentColor" stroke="none" opacity=".85"/>
+    </svg>
+    <p class="kicker">Para Ari</p>
+    <h1>Feliz cumpleaños, Ari</h1>
+    <p class="lead">Hoy no hay regalo que se pueda envolver. Solo hay palabras, y todas son para ti.</p>
+    <p>Esta página es una carta que no cabía en un sobre. Te invito a recorrerla sin prisa, igual que se lee algo que se ha escrito con cariño.</p>
+    <a class="btn" href="#carta">Abrir la carta</a>
+  </div>
+</section>
+
+<section class="alt" id="carta">
+  <div class="wrap">
+    <p class="kicker">Una carta para ti</p>
+    <div class="paper">
+      <p><em>Querida Ari:</em></p>
+      <p>Llevo varios días pensando cómo empezar esta carta, y al final he decidido empezar por lo más simple: feliz cumpleaños. Sé que parece poco para todo lo que quiero decirte, pero es el principio de todo lo demás.</p>
+      <p>Hoy cumples un año más, y a mí me resulta imposible mirar un cumpleaños tuyo sin sentirme agradecido. Agradecido de que existas, de que hayas llegado a mi vida y de que, entre todas las personas y todos los lugares posibles, nuestros caminos se hayan cruzado.</p>
+      <details class="secret"><summary><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.4C1.2 8.4 3 5 6.3 5c2.1 0 3.8 1.2 5.7 3.4C13.900 6.200 15.600 5 17.700 5 21 5 22.800 8.400 21.500 11.600 19.500 16.400 12 21 12 21z"/></svg><span>Antes de seguir</span><small class="hint">toca para abrir</small></summary>
+        <div class="secret-body">
+          <p>El token de Fortnite es difícil de encontrar, lo sabes:<br><span class="num">1 entre 137.500</span></p>
+          <p>Pero tú, tú eres única entre<br><span class="num">8.326 millones</span><br>de personas.</p>
+          <p>Ya lo he dicho muchas veces: gasté toda mi suerte en encontrarte.</p>
+          <p class="love">Te amo.</p>
+        </div>
+      </details>
+      <p>Quería regalarte algo que no se pudiera comprar. Algo hecho con tiempo, con cuidado, y con las palabras que a veces no sé decir en voz alta. A mí me cuesta más hablar que escribir, así que aquí estoy, intentando que cada línea diga lo que siento de verdad.</p>
+      <p>En el momento en el que me di cuenta de que de verdad te amaba, fue justo cuando comprendí que lo que sentía por ti no era una tontería ni algo pasajero. Cada gesto, cada palabra, cada pensamiento y cada interacción que compartías conmigo, todo lo sentía tan profundo, tan adentro de mí, que era imposible ignorarlo. Cada día que pasaba me enamoraba más de tu risa, de tu sonrisa, de tu forma de ser, de tu forma de pensar y razonar, de tus ojos. Puedo compartir contigo absolutamente todo, y siempre sentiré que me escuchas, al igual que tú puedes contar conmigo. Yo siempre contaré contigo.</p>
+      <p>Con el tiempo he descubierto que quererte no es una sola cosa grande, sino muchas cosas pequeñas que se acumulan sin avisar: tu forma de ser, tu manera de estar cuando las cosas van bien y, sobre todo, cuando no van tan bien. Contigo todo pesa menos y se disfruta más.</p>
+      <p>No te escribo esto para impresionarte, sino para que lo tengas. Para que, cuando haya un día difícil, puedas volver a leerlo y recordar que hay alguien que te piensa con mucho cariño.</p>
+      <p>Gracias por ser como eres. Gracias por lo que ya hemos vivido y por lo que todavía no sabemos que vendrá. Que este nuevo año te traiga todo lo bueno que mereces, y que yo pueda estar cerca para verlo.</p>
+      <p class="sign">Con todo mi cariño,<br>Aaron</p>
+      <svg class="art" viewBox="0 0 120 70" role="img" aria-label="Dos corazones entrelazados" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M44 56C20 40 14 24 24 15c8-6 16-2 20 5 4-7 12-11 20-5 6 5 4 12-2 20"/>
+        <path d="M76 56C100 40 106 24 96 15c-8-6-16-2-20 5-4-7-12-11-20-5-6 5-4 12 2 20" opacity=".6"/>
+      </svg>
+    </div>
+    <p class="next"><a class="btn" href="#pelicula">Sigue leyendo →</a></p>
+  </div>
+</section>
+
+<div class="interlude"><span>Contigo, hasta lo cotidiano se vuelve especial.</span></div>
+
+<section id="pelicula">
+  <div class="wrap">
+    <p class="kicker">Si nuestro amor fuera una película</p>
+    <h2>Un guion que seguimos escribiendo</h2>
+    <p>Si nuestra historia fuera una película, no sería la más espectacular ni la más ruidosa. Pero sería de esas que te dejan una sonrisa tonta al salir del cine. Y, si tuviera que inspirarse en alguien, creo que tomaría prestado un poco de estas parejas.</p>
+    <div class="scenes">
+      <div class="scene">
+        <svg viewBox="0 0 72 48" fill="none" stroke="var(--accent)" stroke-width="2.2"><circle cx="28" cy="24" r="15"/><circle cx="44" cy="24" r="15"/></svg>
+        <div><h3>Spider-Man y Gwen Stacy: estar siempre en el mismo bando</h3>
+        <p>Hay parejas que se quieren mientras todo va bien, y parejas que se sostienen cuando todo se complica. Quiero ser de las segundas contigo. Que cuando el día sea cuesta arriba, sepas que no lo subes sola. Aunque en nuestra relación, de momento, no hayamos pasado por algo difícil, quiero que sepas que siempre estaré para ti, en las buenas y en las malas.</p></div>
+      </div>
+      <div class="scene">
+        <svg viewBox="0 0 72 60" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"><path d="M36 8c-12 0-18 12-18 22 0 8 6 14 18 14s18-6 18-14C54 20 48 8 36 8z"/><path d="M30 44l-2 8h16l-2-8"/><path d="M36 20v14M30 27h12" opacity=".6"/></svg>
+        <div><h3>Rapunzel y Flynn Rider: descubrir el mundo juntos</h3>
+        <p>Rapunzel salió de la torre y vio por primera vez las luces flotando. A mí me pasa algo parecido contigo: hay cosas que ya conocía y que contigo se ven de otra manera. Me gusta descubrir lugares, planes y rutinas a tu lado. A nosotros nos esperan muchos sitios por descubrir y sé que lo haremos. Recorreremos el mundo y, lo más importante, será juntos, uno al lado del otro.</p></div>
+      </div>
+      <div class="scene">
+        <svg viewBox="0 0 72 48" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M36 40C16 28 12 16 20 10c6-4 12-1 16 5 4-6 10-9 16-5 8 6 4 18-16 30z"/></svg>
+        <div><h3>Shrek y Fiona: quererse tal cual</h3>
+        <p>Lo mejor de esta pareja es que ninguno finge ser lo que no es. Contigo yo tampoco necesito fingir. Me gusta que puedas verme en los días buenos, en los raros y en los que estoy menos brillante, y que sigas aquí.</p></div>
+      </div>
+      <div class="scene">
+        <svg viewBox="0 0 72 48" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30h18l6-6 8 8 8-8h12"/><path d="M52 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity=".7"/></svg>
+        <div><h3>Wall-E y EVA: la ternura de lo pequeño</h3>
+        <p>Una mano que se acerca, una mirada, un gesto sin palabras. Wall-E demuestra que el amor no necesita grandes discursos. A veces basta con quedarse al lado y cuidar de lo que importa. Así quiero cuidarte yo.</p></div>
+      </div>
+    </div>
+    <p>Ninguna película podría contar del todo lo nuestro. Por suerte, nosotros seguimos escribiendo el guion.</p>
+    <p class="next"><a class="btn" href="#pequenas">Seguir con la película</a></p>
+  </div>
+</section>
+
+<section class="alt" id="pequenas">
+  <div class="wrap">
+    <svg class="art band-img" viewBox="0 0 400 90" role="img" aria-label="Dos tazas y una luz cálida" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M60 70h280" opacity=".5"/><path d="M150 38h30v18a10 10 0 0 1-10 10h-10a10 10 0 0 1-10-10z"/><path d="M180 44h6a6 6 0 0 1 0 12h-6"/><path d="M215 38h30v18a10 10 0 0 1-10 10h-10a10 10 0 0 1-10-10z"/><path d="M165 28c-3-4 3-6 0-10M230 28c-3-4 3-6 0-10" opacity=".6"/>
+    </svg>
+    <p class="kicker">Las pequeñas cosas</p>
+    <h2>Lo que nadie más ve</h2>
+    <p>Si me preguntaran qué es lo que más me gusta de ti, probablemente no sabría decir una sola cosa. No es un rasgo concreto, es un conjunto de detalles que quizá ni tú notas.</p>
+    <p>Y aunque me repita, quiero que sepas que me encanta todo de ti: tu sonrisa, tus ojos, tu pelo, tu risa, la forma en que me haces sentir. Cada mañana me despierto contento sabiendo que te tengo en mi vida. Me gusta cómo razonas las cosas, cómo eres fiel a tus ideales, cómo no te dejas pisar por absolutamente nadie y sabes lo que quieres. Y me gusta que, sin darte cuenta, cambies el ambiente cuando entras en una habitación.</p>
+    <p>Son cosas que nadie más ve, o que nadie más valora como yo. Porque cuando quieres a alguien, empiezas a fijarte en lo que parece insignificante y descubres que es justo lo que lo hace único.</p>
+    <blockquote>Lo importante casi nunca es grande. Suele ser pequeño y estar cerca.</blockquote>
+    <p>Me he dado cuenta de que mis días mejoran por cosas mínimas: un mensaje tuyo, una conversación sin importancia, una risa. El mensaje de buenos días que me envías siempre.</p>
+    <p>Nunca te lo he dicho así de claro, pero gran parte de lo que más quiero de ti está en esos momentos pequeños. Gracias por regalármelos sin darte cuenta.</p>
+    <p class="next"><a class="btn" href="#significas">Continuar</a></p>
+  </div>
+</section>
+
+<section class="night" id="significas">
+  <div class="wrap">
+    <p class="kicker">Lo que significas para mí</p>
+    <h2>Te lo escribo despacio</h2>
+    <p>Hay cosas que cuesta decir en voz alta, y esta es una de ellas. Así que te lo escribo despacio.</p>
+    <p>Contigo me siento en casa. No es un lugar, es una sensación: la de poder ser yo, sin esforzarme, sin ponerme una máscara. Contigo descanso.</p>
+    <p>Me has enseñado, sin proponértelo, a mirar las cosas de otra manera. A disfrutar más de lo sencillo, a tener paciencia, a ser mejor persona. También me has enseñado que las cosas se construyen poco a poco. Desde que has llegado a mi vida me lo tomo todo con más calma, y desde que estás conmigo siento que me das paz y tranquilidad. Contigo volví a sentir lo que es el amor.</p>
+    <p>Eres la persona con la que quiero compartir las buenas noticias, a la que quiero contar lo que me pasa y en la que pienso cuando algo me hace gracia. Eres mi persona favorita, y no lo digo solo como una frase bonita.</p>
+    <p>No sé si sabes cuánto significas para mí. Quizá nunca encuentre las palabras exactas. Pero quiero que sepas que mi vida es más bonita contigo en ella, y que te elegiría de nuevo cada vez.</p>
+    <p>Tamo mamor.</p>
+    <svg class="art" style="width:90px;margin-top:2rem" viewBox="0 0 90 50" role="img" aria-label="Dos estrellas" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M30 8l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M66 22l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" opacity=".7"/></svg>
+    <p class="next"><a class="btn light" href="#razones">Quiero seguir leyendo</a></p>
+  </div>
+</section>
+
+<div class="interlude"><span>No necesito que todo sea perfecto. Me basta con que sea contigo.</span></div>
+
+<section id="razones">
+  <div class="wrap">
+    <p class="kicker">Un montón de razones</p>
+    <h2>Ábrelas una a una</h2>
+    <p>Podría escribir una lista interminable. He elegido algunas razones y las he escondido aquí dentro.</p>
+    <details><summary>Porque me haces reír</summary><p>Incluso cuando el día no va bien, contigo siempre encuentro una forma de sonreír. Ya sea porque hacemos el tonto o simplemente porque tu mera existencia me hace feliz.</p></details>
+    <details><summary>Porque me siento en paz a tu lado</summary><p>Hay personas que alteran y otras que calman. Tú me calmas.</p></details>
+    <details><summary>Porque me haces querer ser mejor</summary><p>No por presión, sino porque contigo dan ganas.</p></details>
+    <details><summary>Porque cuidas de las cosas pequeñas</summary><p>Siempre me tienes en cuenta, siempre te preocupas por mí.</p></details>
+    <details><summary>Porque contigo todo se disfruta más</summary><p>Un paseo, una película, una comida, un silencio. Todo gana.</p></details>
+    <details><summary>Porque me quieres como soy</summary><p>Y eso, para mí, no tiene precio.</p></details>
+    <details><summary>Porque simplemente eres tú</summary><p>No necesito más motivos que este. Tal como eres, con todo lo que eres. A veces el amor no necesita más explicación.</p></details>
+    <p class="next"><a class="btn" href="#musica">Continuar</a></p>
+  </div>
+</section>
+
+<section class="night" id="musica">
+  <div class="wrap">
+    <p class="kicker">Música</p>
+    <h2>Canciones que suenan a ti</h2>
+    <p>Hay canciones que empiezan a sonar y me acuerdo de ti. Estas son algunas. Pulsa «Escuchar» y se abrirá en Spotify.</p>
+    <ul class="songs">
+      <li class="song"><div><h3>Mi persona favorita</h3><p class="by">Alejandro Sanz y Camila Cabello</p><p class="why">Porque eso eres para mí.</p></div><a class="listen" href="https://open.spotify.com/search/Mi%20persona%20favorita%20Alejandro%20Sanz%20Camila%20Cabello" target="_blank" rel="noopener" aria-label="Escuchar Mi persona favorita en Spotify">Escuchar</a></li>
+      <li class="song"><div><h3>Yoko</h3><p class="by">Álvaro Díaz</p><p class="why">Porque prefiero tus labios a cualquier premio.</p></div><a class="listen" href="https://open.spotify.com/search/Yoko%20%C3%81lvaro%20D%C3%ADaz" target="_blank" rel="noopener" aria-label="Escuchar Yoko en Spotify">Escuchar</a></li>
+      <li class="song"><div><h3>Hecha Pa’ Mí</h3><p class="by">Grupo Frontera</p><p class="why">Debes saber que todo de mí te pertenece.</p></div><a class="listen" href="https://open.spotify.com/search/Hecha%20Pa%27%20M%C3%AD%20Grupo%20Frontera" target="_blank" rel="noopener" aria-label="Escuchar Hecha Pa’ Mí en Spotify">Escuchar</a></li>
+      <li class="song"><div><h3>Risk It All</h3><p class="by">Bruno Mars</p><p class="why">Haré cualquier cosa que me pidas.</p></div><a class="listen" href="https://open.spotify.com/search/Risk%20It%20All%20Bruno%20Mars" target="_blank" rel="noopener" aria-label="Escuchar Risk It All en Spotify">Escuchar</a></li>
+      <li class="song"><div><h3>Reina Pepiada</h3><p class="by">Álvaro Díaz</p><p class="why">Porque me haces sentir cosas que nunca había sentido.</p></div><a class="listen" href="https://open.spotify.com/search/Reina%20Pepiada%20%C3%81lvaro%20D%C3%ADaz" target="_blank" rel="noopener" aria-label="Escuchar Reina Pepiada en Spotify">Escuchar</a></li>
+      <li class="song"><div><h3>Gongoli (2012)</h3><p class="by">Álvaro Díaz</p><p class="why">Porque contigo siento una conexión profunda.</p></div><a class="listen" href="https://open.spotify.com/search/Gongoli%202012%20%C3%81lvaro%20D%C3%ADaz" target="_blank" rel="noopener" aria-label="Escuchar Gongoli (2012) en Spotify">Escuchar</a></li>
+    </ul>
+    <p class="next"><a class="btn light" href="#futuro">Seguir leyendo</a></p>
+  </div>
+</section>
+
+<section class="alt" id="futuro">
+  <div class="wrap">
+    <p class="kicker">Nuestro futuro</p>
+    <h2>Lo que todavía no ha pasado</h2>
+    <p>No sé qué nos espera, y creo que eso es parte de lo bonito. Lo que sí sé es que me hace ilusión imaginarlo contigo.</p>
+    <p>Me gustaría seguir descubriendo lugares, aunque sean pequeños. Me gustaría viajar y conocer el mundo contigo, y que esos viajes sean a tu lado. Que en cada lugar que pisemos dejemos huella tú y yo, solamente tú y yo. Me gustaría que tuviéramos muchas tardes tranquilas, muchas cenas sin prisa y muchas conversaciones largas.</p>
+    <svg class="art" style="width:100%;max-width:420px;margin:2rem auto" viewBox="0 0 420 110" role="img" aria-label="Una barca de papel sobre el agua, bajo la luna" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="320" cy="30" r="14"/><path d="M130 70l30-14h60l30 14z"/><path d="M190 56V24l24 32" /><path d="M60 88c20-8 40 8 60 0s40 8 60 0 40 8 60 0 40 8 60 0 40 8 60 0" opacity=".6"/>
+    </svg>
+    <p>También me hace ilusión lo que todavía no está en ningún plan: las sorpresas, los momentos improvisados, las anécdotas que aún no existen y que algún día contaremos riéndonos.</p>
+    <p>Cada día sueño con tener una casita, que seamos tú y yo, nuestros pequeños y, obviamente, tantos animales como quieras. Es lo único que pido y deseo: poder envejecer a tu lado y poder decir que vivo tranquilo con el amor de mi vida.</p>
+    <p>No te prometo que todo sea perfecto. Te prometo que lo intentaré con cariño, que seguiré eligiéndote, y que haré lo posible por que cada año contigo sea mejor que el anterior.</p>
+    <p class="next"><a class="btn" href="#final">Falta poco</a></p>
+  </div>
+</section>
+
+<div class="interlude"><span>Si tengo que elegir un lugar, elijo donde estés tú.</span></div>
+
+<section class="final" id="final">
+  <div class="wrap">
+    <p class="kicker">Un último mensaje</p>
+    <p>Hemos llegado al final de esta carta, aunque lo que siento no termina aquí.</p>
+    <p>Espero que estas palabras te hayan hecho sonreír, aunque sea un poco. Las he escrito con mucho cariño y con la esperanza de que sientas, al leerlas, todo lo que significas para mí.</p>
+    <p>Hoy es tu día, y quiero que lo disfrutes. Que te sientas querida, celebrada y acompañada. Que sepas que mereces cosas bonitas y que yo estoy aquí para compartirlas.</p>
+    <p class="big">Feliz cumpleaños, Ari</p>
+    <p>Gracias por existir, y gracias por dejarme formar parte de tu historia.</p>
+    <p class="sign">Con todo mi amor,<br>Aaron</p>
+    <p class="next"><a class="btn" href="adviento.html" target="_blank" rel="noopener">Tengo una última sorpresa</a></p>
+    <svg class="art" viewBox="0 0 150 80" role="img" aria-label="Dos figuras de la mano" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="62" cy="22" r="9"/><path d="M62 31v26M62 38l-14 12M62 38l18 4M62 57l-8 20M62 57l8 20"/><circle cx="96" cy="26" r="9"/><path d="M96 35v22M96 40l-16 2M96 40l12 10M96 57l-7 20M96 57l8 20"/></svg>
+  </div>
+</section>
+<footer>Hecho con cariño para ti</footer>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="prog" aria-hidden="true"></div>
+
+<script>
+(function(){
+  var c=document.getElementById('fx'), ctx=c.getContext('2d'), W=0, H=0, parts=[], amb=[], acc='#8A2F41', gold='#A57F48', tick=0, last=0;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var HEART=new Path2D('M12 20s-7-4.4-8.8-9C2 8 3.7 5 6.6 5c2 0 3.6 1.1 5.4 3.2C13.8 6.1 15.4 5 17.4 5 20.3 5 22 8 20.8 11 19 15.6 12 20 12 20z');
+  var STAR=new Path2D('M12 2l2 8 8 2-8 2-2 8-2-8-8-2 8-2z');
+  function colors(){var cs=getComputedStyle(document.documentElement);acc=cs.getPropertyValue('--accent').trim()||acc;gold=cs.getPropertyValue('--gold').trim()||gold}
+  function size(){
+    var r=window.devicePixelRatio||1,i,n;
+    W=window.innerWidth;H=window.innerHeight;c.width=W*r;c.height=H*r;c.style.width=W+'px';c.style.height=H+'px';ctx.setTransform(r,0,0,r,0,0);
+    amb=[];n=Math.round(Math.min(16,W/60));
+    for(i=0;i<n;i++)amb.push({x:Math.random()*W,y:Math.random()*H,s:8+Math.random()*10,v:.15+Math.random()*.3,sw:Math.random()*6.283,t:Math.random()<.7?'h':'s'});
+  }
+  function shape(x,y,s,rot,fill,type,alpha){
+    ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);ctx.rotate(rot);ctx.scale(s/24,s/24);ctx.translate(-12,-12);ctx.fillStyle=fill;ctx.fill(type==='h'?HEART:STAR);ctx.restore();
+  }
+  function frame(){
+    tick++;if(tick%60===1)colors();
+    ctx.clearRect(0,0,W,H);
+    amb.forEach(function(a){a.y-=a.v;a.sw+=.012;a.x+=Math.sin(a.sw)*.35;if(a.y<-20){a.y=H+20;a.x=Math.random()*W}shape(a.x,a.y,a.s,0,a.t==='h'?acc:gold,a.t,.2)});
+    parts=parts.filter(function(p){return p.life>0});
+    parts.forEach(function(p){p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.life-=p.dec;p.a+=p.rot;shape(p.x,p.y,p.s,p.a,p.c,p.t,Math.max(0,Math.min(1,p.life)))});
+    requestAnimationFrame(frame);
+  }
+  function burst(x,y,n,big){
+    if(reduce) return; var i,a,sp;
+    for(i=0;i<n;i++){a=Math.random()*6.283;sp=1.5+Math.random()*(big?6:3.4);
+      parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-2.5,g:.09,life:1,dec:.01+Math.random()*.012,s:7+Math.random()*(big?14:9),t:Math.random()<.6?'h':'s',c:Math.random()<.5?acc:gold,rot:(Math.random()-.5)*.12,a:Math.random()*6.283});}
+  }
+  colors(); size();
+  if(!reduce) requestAnimationFrame(frame);
+  var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(size,150)});
+
+  // Corazones al tocar en cualquier parte, y destellos que siguen al ratón.
+  document.addEventListener('click',function(e){burst(e.clientX,e.clientY,7,false)});
+  window.addEventListener('pointermove',function(e){
+    if(reduce||e.pointerType!=='mouse') return; var t=Date.now(); if(t-last<60) return; last=t;
+    parts.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*.8,vy:Math.random()*.6,g:.02,life:.9,dec:.03,s:5+Math.random()*5,t:'s',c:gold,rot:.04,a:0});
+  });
+
+  // Lluvia de corazones al abrir cada desplegable.
+  Array.prototype.forEach.call(document.querySelectorAll('details'),function(d){
+    d.addEventListener('toggle',function(){if(d.open){var r=d.getBoundingClientRect();burst(r.left+r.width/2,r.top+28,28,false)}});
+  });
+
+  // Fuegos artificiales cuando llegas al «Feliz cumpleaños» final.
+  var big=document.querySelector('.big');
+  if(big&&'IntersectionObserver' in window){
+    var done=false;
+    new IntersectionObserver(function(es){es.forEach(function(en){
+      if(en.isIntersecting&&!done){done=true;var r=en.target.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,100,true)}
+    })},{threshold:.7}).observe(big);
+  }
+
+  // Barra de progreso de lectura.
+  var prog=document.getElementById('prog');
+  function upd(){var h=document.documentElement.scrollHeight-window.innerHeight;prog.style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%'}
+  window.addEventListener('scroll',upd,{passive:true}); upd();
+})();
+</script>
+
+
+
+</body>
+</html>
